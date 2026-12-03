@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>
+        <!---checks if page exists, adds page title followed by a seperator and displays nothing if page does not exist-->
+        <!---Our app name: StratusSense is added at the end-->
+        <%= typeof title !== 'undefined' ? title + ' | ' : '' %>StratusSense
+    </title>
+
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/weather">Weather</a>
+        <a href="/favorites">Favorites</a>
+        <a href="/history">History</a>
+    </nav>
+    <main>
