@@ -1,7 +1,7 @@
 //add any fetch functions here
 module.exports = {getCurrentWeather, getForecast};
 
-function getCurrentWeather(city, state) {
+async function getCurrentWeather(city, state) {
     if (!city || city.trim() === "") {
         throw new Error("City is required");
     }
@@ -47,7 +47,7 @@ function getCurrentWeather(city, state) {
         });
 }
 
-function getForecast(city, state) {
+async function getForecast(city, state) {
     if (!city || city.trim() === "") {
         throw new Error("City is required");
     }
