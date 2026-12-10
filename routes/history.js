@@ -1,9 +1,15 @@
 const express = require('express');
+const history = require('../models/History');
+
 const router = express.Router();
 
-//Mohnish's role
 router.get('/', (req, res) => {
-    res.send('history router works');
+    res.render('history', { title: 'Search History' });
+});
+
+router.get('/data', async (req, res) => {
+    const searches = await history.find().sort({ searchedAt: -1 });
+    res.json(searches);
 });
 
 module.exports = router;

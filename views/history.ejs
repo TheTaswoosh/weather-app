@@ -1,0 +1,50 @@
+<%- include('partials/header') %>
+
+<h1>Search History</h1>
+<div id="results">Loading history…</div>
+
+<script>
+    const results = document.getElementById('results');
+
+    async function loadHistory() {
+        try {
+            const response = await fetch('/history/data');
+
+            if (!response.ok) {
+                results.textContent = 'Could not load search history.';
+                return;
+            }
+
+            const searches = await response.json();
+
+            if (searches.length === 0) {
+                results.textContent = 'No searches yet.';
+                return;
+            }
+
+            let listItems = '';
+
+            for (let i = 0; i < searches.length; i++) {
+                listItems += '<li></li>';
+            }
+
+            results.innerHTML = `<ul>${listItems}</ul>`;
+
+            const items = results.querySelectorAll('li');
+
+            for (let i = 0; i < searches.length; i++) {
+                const search = searches[i];
+                const date = new Date(search.searchedAt).toLocaleString();
+
+                const location = search.state ? `${search.city}, ${search.state}` : search.city;
+                items[i].textContent = `${location} - ${date}`;
+            }
+        } catch {
+            results.textContent = 'Could not load search history.';
+        }
+    }
+
+    loadHistory();
+</script>
+
+<%- include('partials/footer') %>
