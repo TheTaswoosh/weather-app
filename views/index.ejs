@@ -2,4 +2,62 @@
 
 <h1>Welcome to StratusSense</h1>
 
+<form id="weather-form" action="/weather" method="get">
+    <label>
+        City: <input name="city" placeholder="College Park" required>
+    </label>
+
+    <label>
+        State: <input name="state" placeholder="MD" required>
+    </label>
+
+    <button type="submit">Get weather</button>
+</form>
+
+<div id="results"></div>
+
+<script>
+    const form = document.getElementById('weather-form');
+    const results = document.getElementById('results');
+
+    form.onsubmit = async function (event) {
+        event.preventDefault();
+        results.textContent = 'Wait';
+
+        try {
+            const city = form.elements.city.value;
+            const state = form.elements.state.value;
+            const params = new URLSearchParams({city, state});
+
+            const response = await fetch(`/weather?${params}`);
+            const data = await response.json();
+
+            if (!response.ok) {
+                results.textContent = data.error;
+                return;
+            }
+
+            const weather = data.weather;
+            const iconBase = 'https://cdn.weatherbit.io/static/img/icons/';
+
+            results.innerHTML = 
+                `<h2 id="location"></h2>
+                <img id="weather-icon" alt="" width="64" height="64">
+                <p id="current-weather"></p>
+                <p id="feels-like"></p>
+                <p id="humidity"></p>
+                <p id="wind-speed"></p>`;
+
+            results.querySelector('#location').textContent = `${weather.city}, ${weather.state}, ${weather.country}`;
+            results.querySelector('#weather-icon').src = `${iconBase}${encodeURIComponent(weather.icon)}.png`;
+            results.querySelector('#current-weather').textContent = `${weather.temperature}°F, ${weather.description}`;
+            results.querySelector('#feels-like').textContent = `Feels like ${weather.feelsLike}°F`;
+            results.querySelector('#humidity').textContent = `Humidity: ${weather.humidity}%`;
+            results.querySelector('#wind-speed').textContent = `Wind: ${weather.windSpeed} mph`;
+        } catch {
+            results.textContent = 'Could not load weather. Try again.';
+        }
+    };
+</script>
+
 <%- include('partials/footer') %>

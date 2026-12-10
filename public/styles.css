@@ -1,0 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+body {
+    background-color: #edf4fb;
+    color: #17324d;
+    font-family: "Inter", sans-serif;
+    font-size: 1.2rem;
+}
+
+button{
+    color: #1e21b7;
+    background-color: #90c0ef;
+    font-size: 1.2rem;
+}
+
+#weather-form input {
+    font-size: 1.2rem;
+}
