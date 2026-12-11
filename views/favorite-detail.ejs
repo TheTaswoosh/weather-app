@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+
+<h1><%= favorite.nickname || favorite.city %></h1>
+<p class = "muted"><%= favorite.city %>, <%= favorite.state %></p>
+
+<% if (favorite.notes) { %>
+    <p><%= favorite.notes %></p>
+<% } %>
+
+<% if (error) { %>
+    <p class = "error"><%= error %></p>
+<% } else { %>
+    <h2>Right now</h2>
+    <img src = "https://cdn.weatherbit.io/static/img/icons/<%= weather.icon %>.png" alt = "<%= weather.description %>" width = "64" height = "64">
+    <p><%= Math.round(weather.temperature) %>°F, <%= weather.description %></p>
+    <p>Feels like <%= Math.round(weather.feelsLike) %>°F</p>
+    <p>Humidity: <%= weather.humidity %>%</p>
+    <p>Wind: <%= Math.round(weather.windSpeed) %> mph</p>
+
+    <h2>5-day forecast</h2>
+    <ul class = "forecast">
+        <% forecast.forEach(day => { %>
+            <li>
+                <strong><%= new Date(day.date + 'T00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) %></strong>
+                <img src = "https://cdn.weatherbit.io/static/img/icons/<%= day.icon %>.png" alt = "<%= day.description %>" width = "48" height = "48">
+                <span><%= Math.round(day.highTemp) %>° / <%= Math.round(day.lowTemp) %>°</span>
+                <span class = "muted"><%= day.precipitationChance %>% rain</span>
+            </li>
+        <% }) %>
+    </ul>
+<% } %>
+
+<p>
+    <a href = "/favorites/<%= favorite._id %>/edit">Edit</a> |
+    <a href = "/favorites">Back to favorites</a>
+</p>
+
+<%- include('partials/footer') %>

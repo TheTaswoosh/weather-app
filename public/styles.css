@@ -16,3 +16,55 @@ button{
 #weather-form input {
     font-size: 1.2rem;
 }
+
+/* favorites */
+#favorite-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-width: 400px;
+}
+
+#favorite-form input,
+#favorite-form textarea {
+    font-size: 1.2rem;
+    font-family: "Inter", sans-serif;
+}
+
+.favorites-list,
+.forecast {
+    list-style: none;
+    padding: 0;
+}
+
+.favorite-card {
+    background-color: #ffffff;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+    border-radius: 6px;
+}
+
+.favorite-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.favorite-actions form {
+    margin: 0;
+}
+
+.forecast li {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.muted {
+    color: #5b7590;
+    font-size: 1rem;
+}
+
+.error {
+    color: #b3261e;
+}
