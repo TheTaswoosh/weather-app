@@ -8,6 +8,6 @@
 
 **APIs:** [Weatherbit](https://www.weatherbit.io/)
 
-**Contact Email:** your_email@umd.edu
+**Contact Email:** tparhi@terpmail.umd.edu
 
 **Deployed App Link:** [StratusSense](https://weather-app-y2u0.onrender.com)
