@@ -46,7 +46,12 @@
                 <p id="current-weather"></p>
                 <p id="feels-like"></p>
                 <p id="humidity"></p>
-                <p id="wind-speed"></p>`;
+                <p id="wind-speed"></p>
+                <form action = "/favorites" method = "post">
+                    <input type = "hidden" name = "city" id = "fav-city">
+                    <input type = "hidden" name = "state" id = "fav-state">
+                    <button type = "submit">Save to favorites</button>
+                </form>`;
 
             results.querySelector('#location').textContent = `${weather.city}, ${weather.state}, ${weather.country}`;
             results.querySelector('#weather-icon').src = `${iconBase}${encodeURIComponent(weather.icon)}.png`;
@@ -54,6 +59,8 @@
             results.querySelector('#feels-like').textContent = `Feels like ${weather.feelsLike}°F`;
             results.querySelector('#humidity').textContent = `Humidity: ${weather.humidity}%`;
             results.querySelector('#wind-speed').textContent = `Wind: ${weather.windSpeed} mph`;
+            results.querySelector('#fav-city').value = weather.city;
+            results.querySelector('#fav-state').value = weather.state;
         } catch {
             results.textContent = 'Could not load weather. Try again.';
         }

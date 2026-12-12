@@ -1,0 +1,53 @@
+<%- include('partials/header') %>
+
+<h1>Favorite Cities</h1>
+
+<form id = "favorite-form" action = "/favorites" method = "post">
+    <label>
+        City: <input name = "city" placeholder = "College Park" value = "<%= form.city || '' %>" required>
+    </label>
+
+    <label>
+        State: <input name = "state" placeholder = "MD" value = "<%= form.state || '' %>" required>
+    </label>
+
+    <label>
+        Nickname: <input name = "nickname" placeholder = "School" value = "<%= form.nickname || '' %>">
+    </label>
+
+    <label>
+        Notes: <textarea name = "notes" rows = "2" placeholder = "Anything to remember about this place"><%= form.notes || '' %></textarea>
+    </label>
+
+    <button type = "submit">Save favorite</button>
+</form>
+
+<% if (error) { %>
+    <p class = "error"><%= error %></p>
+<% } %>
+
+<% if (favorites.length === 0) { %>
+    <p>No favorites yet. Add a city above.</p>
+<% } else { %>
+    <ul class = "favorites-list">
+        <% favorites.forEach(fav => { %>
+            <li class = "favorite-card">
+                <a href = "/favorites/<%= fav._id %>">
+                    <strong><%= fav.nickname || fav.city %></strong>
+                </a>
+                <span class = "muted"><%= fav.city %>, <%= fav.state %></span>
+                <% if (fav.notes) { %>
+                    <p><%= fav.notes %></p>
+                <% } %>
+                <div class = "favorite-actions">
+                    <a href = "/favorites/<%= fav._id %>/edit">Edit</a>
+                    <form action = "/favorites/<%= fav._id %>/delete" method = "post">
+                        <button type = "submit">Delete</button>
+                    </form>
+                </div>
+            </li>
+        <% }) %>
+    </ul>
+<% } %>
+
+<%- include('partials/footer') %>

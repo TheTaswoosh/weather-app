@@ -1,0 +1,19 @@
+<%- include('partials/header') %>
+
+<h1>Edit <%= favorite.city %>, <%= favorite.state %></h1>
+
+<form id = "favorite-form" action = "/favorites/<%= favorite._id %>/edit" method = "post">
+    <label>
+        Nickname: <input name = "nickname" value = "<%= favorite.nickname || '' %>">
+    </label>
+
+    <label>
+        Notes: <textarea name = "notes" rows = "3"><%= favorite.notes || '' %></textarea>
+    </label>
+
+    <button type = "submit">Save changes</button>
+</form>
+
+<p><a href = "/favorites/<%= favorite._id %>">Cancel</a></p>
+
+<%- include('partials/footer') %>
